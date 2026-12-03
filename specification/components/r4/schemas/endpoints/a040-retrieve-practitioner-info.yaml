@@ -4,9 +4,9 @@
       description: |
         ## Overview
         
-        Use this endpoint to determine which e-RS users a `SERVICE_PROVIDER_CLINICIAN_ADMIN` is allowed to work "on-behalf-of".
+        Use this endpoint to determine which e-RS users a `SERVICE_PROVIDER_CLINICIAN_ADMIN` is allowed to work 'on-behalf-of'.
 
-        Note: In e-RS, `SERVICE_PROVIDER_CLINICIAN_ADMIN` users always act "on-behalf-of" a `SERVICE_PROVIDER_CLINICIAN`. This endpoint specifically helps `SERVICE_PROVIDER_CLINICIAN_ADMIN` identify who they are allowed to log in as.
+        Note: In e-RS, `SERVICE_PROVIDER_CLINICIAN_ADMIN` users always act 'on-behalf-of' a `SERVICE_PROVIDER_CLINICIAN`. This endpoint specifically helps `SERVICE_PROVIDER_CLINICIAN_ADMIN` identify who they are allowed to log in as.
 
         ## Supported security patterns
         - Healthcare worker, user-restricted access
@@ -22,7 +22,7 @@
 
         As an authenticated user who has the `SERVICE_PROVIDER_CLINICIAN_ADMIN` role
 
-        I need to know which provider clinical users I am allowed to work "on-behalf-of" at my provider organisation
+        I need to know which provider clinical users I am allowed to work 'on-behalf-of' at my provider organisation
 
         So I can log in as a `SERVICE_PROVIDER_CLINICIAN_ADMIN` user and complete tasks on behalf of a chosen `SERVICE_PROVIDER_CLINICIAN` user.
 
@@ -30,7 +30,7 @@
 
         To perform actions as a `SERVICE_PROVIDER_CLINICIAN_ADMIN` user, you must provide one of the returned Practitioner IDs, in the `NHSD-eRS-On-Behalf-Of-User-ID` header parameter, to indicate which `SERVICE_PROVIDER_CLINICIAN` the call is on-behalf-of.
         
-      summary: Retrieve "on-behalf-of" practitioner user information (A040, FHIR R4)
+      summary: Retrieve 'on-behalf-of' practitioner user information (A040, FHIR R4)
       operationId: a040-retrieve-practitioner-info
       tags:
         - Retrieve user information

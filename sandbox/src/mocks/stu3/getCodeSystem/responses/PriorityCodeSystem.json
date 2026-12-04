@@ -78,7 +78,7 @@
         },
         {
             "code": "TWO_WEEK_WAIT",
-            "display": "Two Week Wait",
+            "display": "Urgent Suspected Cancer",
             "property": [
                 {
                     "code": "effectiveFrom",

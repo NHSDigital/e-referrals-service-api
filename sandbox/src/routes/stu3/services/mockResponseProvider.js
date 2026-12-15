@@ -310,7 +310,8 @@ module.exports = {
 
   getExampleResponseForRetrieveAdviceAndGuidanceWorklist: function (request) {
     var responseMap = {
-      'src/mocks/stu3/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json': 'stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json'
+      'src/mocks/stu3/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json': 'stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json',
+      'src/mocks/stu3/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json': 'stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json'
     }
 
     return mapExampleResponse(request, responseMap)

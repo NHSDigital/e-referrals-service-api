@@ -24,6 +24,10 @@ class TestGetAdviceWorklist(SandboxTest):
             "stu3/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json",
             "stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json",
         ),
+        (
+            "stu3/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json",
+            "stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json",
+        ),
     ]
 
     @pytest.fixture

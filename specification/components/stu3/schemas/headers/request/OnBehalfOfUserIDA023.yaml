@@ -1,0 +1,12 @@
+in: header
+name: NHSD-eRS-On-Behalf-Of-User-ID
+description: | 
+  The (SDS) user ID of the user that the authenticating user wishes to act on behalf of (OBO). 
+
+  "On behalf of" is supported only for a Service Provider Clinician Admin (SPCA) acting on behalf of an appropriate Service Provider Clinician (SPC) in user-restricted access. Supplying the header is optional for that journey. On-behalf-of is not supported for application-restricted access. Applications must not send NHSD-eRS-On-Behalf-Of-User-ID and cannot act on behalf of an SPC.
+
+  Where an OBO User ID is supplied the authenticating user must be an SPCA and the OBO User ID must be that of an appropriate SPC.
+required: false
+schema:
+  type: string
+  example: '021600556514'

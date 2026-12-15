@@ -32,7 +32,17 @@ properties:
       | --------------------------------- | ----------- | ------------------------------------------ |
       | `listType`                        | `1..1`      |                                            |
       | `service`                         | `0..1`      | Mandatory for the application-restricted security pattern |
+      | `specialtyAssignedIndicator`      | `0..1`      |                                            |
+      | `specialty`                       | `0..1`      |                                            | 
+      | `location`                        | `0..1`      |                                            | 
+      | `clinicianAssignedIndicator`      | `0..1`      |                                            | 
+      | `clinician`                       | `0..1`      |                                            | 
     items:
       anyOf:
         - $ref: 'parameters/ListTypeCommunication.yaml'
         - $ref: 'parameters/Service.yaml'
+        - $ref: 'parameters/SpecialtyAssignedIndicator.yaml'
+        - $ref: 'parameters/SpecialtyValueCodableConcept.yaml'
+        - $ref: 'parameters/Location.yaml'
+        - $ref: 'parameters/ClinicianAssignedIndicator.yaml'
+        - $ref: 'parameters/Clinician.yaml'

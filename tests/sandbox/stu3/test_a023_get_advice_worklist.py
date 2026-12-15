@@ -1,6 +1,7 @@
 from typing import Callable, Dict, Iterable
 
 import pytest
+import requests as http_requests
 from tests import asserts
 
 from requests import Response
@@ -22,10 +23,6 @@ class TestGetAdviceWorklist(SandboxTest):
     testdata = [
         (
             "stu3/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json",
-            "stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json",
-        ),
-        (
-            "stu3/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json",
             "stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json",
         ),
     ]
@@ -77,4 +74,32 @@ class TestGetAdviceWorklist(SandboxTest):
         asserts.assert_status_code(200, actual_response.status_code)
         asserts.assert_response(expected_response, actual_response)
 
+        asserts.assert_json_response_headers(actual_response)
+
+    def test_application_restricted_success_without_user_headers(
+        self,
+        sandbox_url: str,
+        environment: str,
+        endpoint_url: str,
+        load_json: Callable[[str], Dict[str, str]],
+    ):
+        # No business function, ODS or OBO headers, as sent by an application-restricted caller
+        headers = (
+            {"x-ers-sandbox-baseurl": sandbox_url} if environment == "local" else {}
+        )
+        actual_response = http_requests.post(
+            sandbox_url + "/" + endpoint_url,
+            json=load_json(
+                "stu3/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json"
+            ),
+            headers=headers,
+        )
+
+        asserts.assert_status_code(200, actual_response.status_code)
+        asserts.assert_response(
+            load_json(
+                "stu3/retrieveAdviceAndGuidanceWorklist/responses/AdviceAndGuidanceRequests.json"
+            ),
+            actual_response,
+        )
         asserts.assert_json_response_headers(actual_response)

@@ -10,7 +10,7 @@ description: |
   Service provider organisations can retrieve the contents of their 'Advice and guidance requests' worklist using 
   this endpoint. This worklist contains advice and guidance requests the provider has received and which need actioning. The version of each advice 
   request in the worklist will also be returned. Note that the version can change due to admin/clinical changes as well as internal e-RS processes.
-  Approved provider applications can also retrieve this worklist for their configured provider organisation without a professional user signing in. Existing professional-user access remains available and unchanged.
+  Approved provider applications can also retrieve this worklist for their configured provider organisation without a professional user signing in.
 
   There are currently no advice and guidance related worklists available for referring organisations.
 

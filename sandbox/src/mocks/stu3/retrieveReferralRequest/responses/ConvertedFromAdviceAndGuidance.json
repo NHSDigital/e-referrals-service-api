@@ -31,7 +31,7 @@
           {
             "system": "https://fhir.nhs.uk/STU3/CodeSystem/eRS-Priority-1",
             "code": "TWO_WEEK_WAIT",
-            "display": "2 Week Wait"
+            "display": "Urgent Suspected Cancer"
           }
         ]
       }

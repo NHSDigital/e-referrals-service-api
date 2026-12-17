@@ -10,14 +10,28 @@ description: |
   Service provider organisations can retrieve the contents of their 'Advice and guidance requests' worklist using 
   this endpoint. This worklist contains advice and guidance requests the provider has received and which need actioning. The version of each advice 
   request in the worklist will also be returned. Note that the version can change due to admin/clinical changes as well as internal e-RS processes.
+  Approved provider applications can also retrieve this worklist for their configured provider organisation without a professional user signing in.
 
   There are currently no advice and guidance related worklists available for referring organisations.
 
   ## Supported security patterns
   - Healthcare worker, user-restricted access
+  - Approved provider application, application-restricted access
+
+  Application-restricted access is limited to the application's configured provider organisation and permitted services.
 
   ## Pre-requisites
-  In order to use this endpoint you must be an authenticated e-RS user and use one of the following e-RS roles:
+
+  ### Application-restricted access
+  In order to use this endpoint, you must be an authenticated e-RS calling application, working in the context of a Service Provider Organisation.
+
+  Supported worklist:
+  - Advice and Guidance Requests
+
+  The service filter is mandatory when using this security pattern. The application must be configured for the provider organisation and permitted service. It does not sign in as a professional user or select an SPC, SPCA or SPA role.
+
+  ### User-restricted access
+  In order to use this endpoint, you must be an authenticated e-RS user and use one of the following e-RS roles:
     - `SERVICE_PROVIDER_CLINICIAN`
     - `SERVICE_PROVIDER_ADMIN`
     - `SERVICE_PROVIDER_CLINICIAN_ADMIN`
@@ -25,7 +39,7 @@ description: |
   If a worklist response exceeds 10MB, a successful response will not be returned. This is due to the size limitation on the APIM platform.
   
   ## Use case
-  As an authenticated user
+  As an authenticated user or an approved provider application
 
   I need to retrieve a worklist of advice and guidance requests
 
@@ -46,21 +60,29 @@ tags:
   - Review advice and guidance requests
 parameters:
   - $ref: '../headers/request/BearerAuthorization.yaml'
-  - $ref: '../headers/request/OdsCode.yaml'
-  - $ref: '../headers/request/BusinessFunctionOBO.yaml'
-  - $ref: '../headers/request/OnBehalfOfUserID.yaml'
+  - $ref: '../headers/request/OdsCodeOnlyUserRestricted.yaml'
+  - $ref: '../headers/request/BusinessFunctionOnlyUserRestricted.yaml'
+  - $ref: '../headers/request/OnBehalfOfUserIDA023.yaml'
   - $ref: '../headers/request/CorrelationID.yaml'
 requestBody:
   required: true
   content:
     application/fhir+json:
       schema:
-        $ref: '../eRS-FetchWorklist-Parameters.yaml'
+        $ref: '../eRS-FetchCommunicationWorklist-Parameters.yaml'
       examples:
-        aAndg-requests:
-          summary: Advice and guidance requests
+        user-restricted-request:
+          summary: User-restricted request
+          description: |
+            This example is for an authenticated professional user. It includes the caller's organisation ODS and e-RS business-function headers. The "On behalf of" header is included only when an SPCA acts on behalf of an SPC.
           value:
             $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json'
+        application-restricted-request:
+          summary: Application-restricted request
+          description: |
+            This example is for an approved provider application. It includes the mandatory service filter and does not include the organisation ODS, e-RS business-function or "On behalf of" headers. The platform supplies the configured application context.
+          value:
+            $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json'
 responses:
   '200':
     $ref: '../responses/retrieveAdviceAndGuidanceWorklist/200Response.yaml'

@@ -5,8 +5,8 @@ description: |
   | Error code                         | Description                                                                                                             |
   | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
   | REFERENCE_NOT_FOUND                | A supplied reference could not be resolved to valid resource (e.g. a patient, clinician or an organisation). |
-  | MISSING_VALUE                      | A field defined as mandatory for an endpoint has not been provided. |
-  | NO_RELATIONSHIP                    | The user does not have a legitimate relationship with the request or service.      |
+  | MISSING_VALUE                      | A field defined as mandatory for an endpoint has not been provided. For application restricted access, this includes a missing service filter. |
+  | NO_RELATIONSHIP                    | The user does not have a legitimate relationship with the request or service, or the application does not have access to the supplied service.      |
   | INVALID_VALUE                      | The input provided does not conform to the expected data types and format. |
   | INVALID_CODE                       | The input provided for a field is not one of the defined legal values. |
   | UNEXPECTED_FIELD                   | A field is provided that is not expected as part of the request. E.g. a field is mis-spelt, was defined on a previous version of the endpoint but has subsequently been removed. |

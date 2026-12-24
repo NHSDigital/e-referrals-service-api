@@ -15,9 +15,22 @@ description: |
 
   ## Supported security patterns
   - Healthcare worker, user-restricted access
+  - Approved provider application, application-restricted access
 
   ## Pre-requisites
-  In order to use this endpoint you must be an authenticated e-RS user and use one of the following e-RS roles:
+
+  ### Application-restricted access
+  In order to use this endpoint, you must be an authenticated e-RS calling application, working in the context of a Service Provider Organisation.
+
+  Application restricted access is limited to the application's configured provider organisation and permitted services.
+
+  Supported worklist:
+  - Advice and Guidance Requests
+
+  The service filter is mandatory when using this security pattern. The application must be configured for the provider organisation and permitted service. It does not sign in as a professional user or select an SPC, SPCA or SPA role.
+
+  ### User-restricted access
+  In order to use this endpoint, you must be an authenticated e-RS user and use one of the following e-RS roles:
     - `SERVICE_PROVIDER_CLINICIAN`
     - `SERVICE_PROVIDER_ADMIN`
     - `SERVICE_PROVIDER_CLINICIAN_ADMIN`
@@ -25,7 +38,7 @@ description: |
   If a worklist response exceeds 10MB, a successful response will not be returned. This is due to the size limitation on the APIM platform.
   
   ## Use case
-  As an authenticated user
+  As an authenticated user or an approved provider application
 
   I need to retrieve a worklist of advice and guidance requests
 
@@ -46,21 +59,25 @@ tags:
   - Review advice and guidance requests
 parameters:
   - $ref: '../headers/request/BearerAuthorization.yaml'
-  - $ref: '../headers/request/OdsCode.yaml'
-  - $ref: '../headers/request/BusinessFunctionOBO.yaml'
-  - $ref: '../headers/request/OnBehalfOfUserID.yaml'
+  - $ref: '../headers/request/OdsCodeOnlyUserRestricted.yaml'
+  - $ref: '../headers/request/BusinessFunctionOnlyUserRestricted.yaml'
+  - $ref: '../headers/request/OnBehalfOfUserIDA023.yaml'
   - $ref: '../headers/request/CorrelationID.yaml'
 requestBody:
   required: true
   content:
     application/fhir+json:
       schema:
-        $ref: '../eRS-FetchWorklist-Parameters.yaml'
+        $ref: '../eRS-FetchCommunicationWorklist-Parameters.yaml'
       examples:
-        aAndg-requests:
-          summary: Advice and guidance requests
+        user-restricted-request:
+          summary: User-restricted request
           value:
             $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json'
+        application-restricted-request:
+          summary: Application-restricted request
+          value:
+            $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json'
 responses:
   '200':
     $ref: '../responses/retrieveAdviceAndGuidanceWorklist/200Response.yaml'

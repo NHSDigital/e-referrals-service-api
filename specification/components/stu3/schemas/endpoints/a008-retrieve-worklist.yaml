@@ -19,10 +19,10 @@ description: |
   
   Filters can be used in requests for service provider organisation worklists, however, filters cannot be used in requests for referring organisation worklists.
 
-  ## Supported security patterns
+  ### Supported security patterns
   - Healthcare worker, user-restricted access
   
-  ## Pre-requisites
+  ### Pre-requisites
   In order to use this endpoint and retrieve the referring organisation worklists, you must be an authenticated e-RS user and use one of the following e-RS roles:
     - `REFERRING_CLINICIAN`
     - `REFERRING_CLINICIAN_ADMIN`
@@ -49,13 +49,13 @@ description: |
     - The 'Appointment Slot Issues' worklist contains referrals which have been 'deferred to provider' because of a lack of appointment availability (e.g. no appointment slots). 
     The referrals need to be reviewed and if appropriate booked into a service at the service provider organisation.
 
-  ## Supported security patterns
+  ### Supported security patterns
   - Healthcare worker, user-restricted access
   - Application-restricted, unattended access
 
-  ## Pre-requisites
+  ### Pre-requisites
   
-  ### Application-restricted access
+  #### Application-restricted access
   In order to use this endpoint you must be an authenticated e-RS calling application, working in the context of a Service Provider Organisation.
 
   Supported Worklists:
@@ -68,7 +68,7 @@ description: |
   
   If a worklist response exceeds 10MB, a successful response will not be returned. This is due to the size limitation on the APIM platform.
   
-  ### User-restricted access
+  #### User-restricted access
   In order to use this endpoint you must be an authenticated e-RS user and use one of the following e-RS roles:
     - `SERVICE_PROVIDER_CLINICIAN`
     - `SERVICE_PROVIDER_ADMIN`

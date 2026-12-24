@@ -10,7 +10,6 @@ description: |
   Service provider organisations can retrieve the contents of their 'Advice and guidance requests' worklist using 
   this endpoint. This worklist contains advice and guidance requests the provider has received and which need actioning. The version of each advice 
   request in the worklist will also be returned. Note that the version can change due to admin/clinical changes as well as internal e-RS processes.
-  Approved provider applications can also retrieve this worklist for their configured provider organisation without a professional user signing in.
 
   There are currently no advice and guidance related worklists available for referring organisations.
 
@@ -18,12 +17,12 @@ description: |
   - Healthcare worker, user-restricted access
   - Approved provider application, application-restricted access
 
-  Application-restricted access is limited to the application's configured provider organisation and permitted services.
-
   ## Pre-requisites
 
   ### Application-restricted access
   In order to use this endpoint, you must be an authenticated e-RS calling application, working in the context of a Service Provider Organisation.
+
+  Application restricted access is limited to the application's configured provider organisation and permitted services.
 
   Supported worklist:
   - Advice and Guidance Requests
@@ -73,14 +72,10 @@ requestBody:
       examples:
         user-restricted-request:
           summary: User-restricted request
-          description: |
-            This example is for an authenticated professional user. It includes the caller's organisation ODS and e-RS business-function headers. The "On behalf of" header is included only when an SPCA acts on behalf of an SPC.
           value:
             $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/MinimalAdviceAndGuidanceRequests.json'
         application-restricted-request:
           summary: Application-restricted request
-          description: |
-            This example is for an approved provider application. It includes the mandatory service filter and does not include the organisation ODS, e-RS business-function or "On behalf of" headers. The platform supplies the configured application context.
           value:
             $ref: '../../examples/retrieveAdviceAndGuidanceWorklist/requests/ApplicationRestrictedAdviceAndGuidanceRequests.json'
 responses:
